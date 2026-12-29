@@ -60,7 +60,7 @@ function Board({ email, onSignedOut }: { email: string; onSignedOut: () => void 
   const [parcels, setParcels] = useState<AdminParcel[] | null>(null);
   const [reviews, setReviews] = useState<Review[] | null>(null);
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
-  const [doomed, setDoomed] = useState<{ url: string; what: string } | null>(null);
+  const [asking, setAsking] = useState<{ title: string; action: string; go: () => void } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
   const fail = useCallback(
@@ -102,10 +102,13 @@ function Board({ email, onSignedOut }: { email: string; onSignedOut: () => void 
     }
   };
 
-  const askDelete = (url: string, what: string) => {
-    setDoomed({ url, what });
+  const confirm = (title: string, action: string, go: () => void) => {
+    setAsking({ title, action, go });
     dialog.current?.showModal();
   };
+  const askDelete = (url: string, what: string) => confirm(`Delete ${what}?`, "Delete", () => run("DELETE", url, "Deleted."));
+  const move = (p: AdminParcel, status: Status, location: string) =>
+    run("PATCH", `/admin/shipments/${p.id}`, `${p.trackingNo}: ${STATUS_LABEL[status].toLowerCase()}.`, { status, location: location || undefined });
 
   const waiting = reviews?.filter((r) => !r.approved).length ?? 0;
 
@@ -126,9 +129,10 @@ function Board({ email, onSignedOut }: { email: string; onSignedOut: () => void 
       {tab === "parcels" && parcels && (
         <Parcels
           parcels={parcels}
-          onMove={(p, status, location) =>
-            run("PATCH", `/admin/shipments/${p.id}`, `${p.trackingNo}: ${STATUS_LABEL[status].toLowerCase()}.`, { status, location: location || undefined })
-          }
+          onMove={(p, status, location) => {
+            if (status === "CANCELLED") confirm(`Cancel parcel ${p.trackingNo}?`, "Cancel parcel", () => move(p, status, location));
+            else move(p, status, location);
+          }}
           onDelete={(p) => askDelete(`/admin/shipments/${p.id}`, `parcel ${p.trackingNo} and its history`)}
         />
       )}
@@ -151,12 +155,12 @@ function Board({ email, onSignedOut }: { email: string; onSignedOut: () => void 
         </>
       )}
 
-      <dialog ref={dialog} aria-labelledby="delete-title">
-        <h2 id="delete-title">Delete {doomed?.what}?</h2>
+      <dialog ref={dialog} aria-labelledby="confirm-title">
+        <h2 id="confirm-title">{asking?.title}</h2>
         <p>This cannot be undone.</p>
         <form method="dialog" className="actions">
-          <button className="button plain">Keep it</button>
-          <button className="button" onClick={() => doomed && run("DELETE", doomed.url, "Deleted.")}>Delete</button>
+          <button className="button plain">Go back</button>
+          <button className="button" onClick={asking?.go}>{asking?.action}</button>
         </form>
       </dialog>
     </section>
