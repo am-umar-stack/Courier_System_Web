@@ -1,108 +1,66 @@
-# 🚚 A.M.U Courriers — Courier Delivery & Tracking Platform
+# A.M.U Courriers
 
-A modern, fast, and secure web application for courier management tailored for delivery services across 50+ cities in Pakistan. The project combines a highly interactive Client Single Page Application (SPA) with a robust backend Prisma/MySQL database design.
+A courier booking and parcel tracking site for cities across Pakistan. The look comes from Pakistani truck art: a decorated truck drives in on the home page, then marks how far your parcel has travelled.
 
----
+This is a portfolio project. It does not carry real parcels.
 
-## 🌟 Key Features
+![Home page with a decorated truck on the road](docs/home.png)
 
-### 👤 Customer Experience
-* **Live Parcel Tracking**: Instantly search parcels via 6-digit tracking codes with a beautiful visual timeline (Order Placed → Picked Up → In Transit → Delivered).
-* **Easy Booking Form**: Interactive booking interface with auto-calculated rates based on package weight.
-* **Customer Feedback Center**: Star-rating reviews with real-time feedback submissions.
+![Tracking page showing a parcel in transit from Karachi to Lahore](docs/tracking.png)
 
-### 🛡️ Admin Panel
-* **Package Management**: Register packages, update statuses on the fly, and delete records.
-* **Booking Request Conversion**: Review pending customer bookings and convert them into trackable packages with one click.
-* **Review Moderation**: Full list of user feedback with administrative deletion capabilities.
-* **Statistic Dashboards**: Quick-glance metrics (Total Packages, Pending, In Transit, Delivered, and Active Bookings).
+## What it does
 
----
+Customers can:
 
-## 🛠️ Technology Stack
+- book a pickup, see the price before confirming, and get a tracking number at once
+- follow a parcel from pickup to delivery, with the city and time of each stop
+- leave a review
 
-| Layer | Technologies |
-|---|---|
-| **Frontend Framework** | React 19, TypeScript, Vite |
-| **Styling** | Tailwind CSS v4, Lucide React (Icons) |
-| **State & Persistence** | Client-side React Hooks, `localStorage` DB layer |
-| **Database ORM** | Prisma |
-| **Database Engine** | MySQL 8 |
+Staff can sign in at `/desk` to:
 
----
+- search and filter parcels, move them to the next stop, or cancel them
+- publish or delete reviews
 
-## 🚀 Quick Start
+It works on phones, has day and night themes, and respects the reduced motion setting.
 
-To run the Client SPA web application locally:
+## Run it
 
-### 1. Install Dependencies
-Make sure you have Node.js installed, then run:
+You need Node.js 22.12 or newer. The database is a local SQLite file, so there is nothing else to install.
+
 ```bash
 npm install
+npm run setup         # creates the database
+npm run admin:create  # asks for a staff email and password
+npm run dev           # http://localhost:3000
 ```
 
-### 2. Start the Development Server
-Run the Vite development server locally:
-```bash
-npm run dev
-```
+For production, run `npm run build` and then `npm start`. Serve it over HTTPS, because the sign-in cookie requires it. Settings are listed in `.env.example`.
 
-### 3. Open in Browser
-Open your browser and navigate to:
-```
-http://localhost:5173/
-```
+## Security
 
----
+| Risk | What the app does |
+| --- | --- |
+| Stolen passwords | Hashes them with scrypt and a random salt. There is no default account. |
+| Stolen sessions | Keeps the token in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie. The database holds only its hash, and it expires after 8 hours. |
+| Password guessing | Allows 5 failed sign-ins per address every 15 minutes. Wrong emails and wrong passwords get the same answer. |
+| Skipping the sign-in page | Checks the session on the server for every staff request. |
+| Personal data leaks | Tracking pages show "Fatima A.", never full names or phone numbers. Tracking numbers are random and too many to guess. |
+| Tampered requests | Validates every field on the server, which also sets the price. Unknown fields are refused. |
+| Script injection | React escapes all text, and a Content-Security-Policy blocks inline scripts. |
+| Requests from other sites | Refuses them, on top of the `SameSite` cookie. |
 
-## 🔑 Admin Credentials
+Known limits: rate limits live in memory, so they reset on restart and are not shared between servers. Names and phone numbers are not encrypted in the database file.
 
-To access the administrative dashboards, navigate to **Sign In** (at the bottom-left of the sidebar) and use the following pre-configured credentials:
+## How it is built
 
-* **Email**: `admin@amu.com`
-* **Password**: `password123`
-
----
-
-## 🗄️ Database & Prisma Setup
-
-For the backend schema and architecture review:
-
-### 1. Configure Environment Variables
-Update the `DATABASE_URL` in `.env` to point to your local MySQL database instance:
-```env
-DATABASE_URL="mysql://root:password@localhost:3306/amu_courriers"
-```
-
-### 2. Apply Database Schema
-Generate the Prisma Client and push the schema directly to your MySQL instance:
-```bash
-npx prisma db push
-```
-
-### 3. Seed Demo Data
-Populate the database with pre-configured Pakistan-focused mock entities (admins, dispatchers, drivers, vehicles, routes, shipments):
-```bash
-npx tsx prisma/seed.ts
-```
-
----
-
-## 📁 Directory Structure
+React 19 and Vite in the browser, Express 5 on the server, and Prisma with SQLite for data.
 
 ```
-├── prisma/
-│   ├── schema.prisma   # MySQL Database Schema
-│   └── seed.ts         # Pakistan Logistics Seeding Script
-├── src/
-│   ├── components/     # Reusable UI Primitives & Theme Toggle
-│   ├── hooks/          # useTheme state hook
-│   ├── lib/            # LocalStorage DB layer
-│   ├── utils/          # cn utility function
-│   ├── App.tsx         # Main application controller
-│   ├── index.css       # Tailwind CSS setup & keyframe animations
-│   └── main.tsx        # React mounting entrypoint
-├── .env                # App & Database Config
-├── tsconfig.json       # TypeScript Configuration
-└── vite.config.ts      # Vite single-file compilation settings
+shared/   prices, statuses and validation used by both sides
+server/   API, sessions and security
+src/      pages, truck artwork and styles
+prisma/   database schema and migrations
+test/     API, security and pricing tests
 ```
+
+`npm test` runs the tests against a temporary database. GitHub Actions runs the type check, build, tests and a dependency audit on every pull request.
