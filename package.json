@@ -1,34 +1,50 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "amu-courriers",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "setup": "prisma generate && prisma migrate deploy",
+    "dev": "tsx watch --env-file-if-exists=.env server/dev.ts",
+    "build": "tsc && vite build",
+    "start": "tsx --env-file-if-exists=.env server/index.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "admin:create": "tsx --env-file-if-exists=.env scripts/create-admin.ts"
   },
   "dependencies": {
-    "@prisma/client": "^7.8.0",
-    "@types/bcryptjs": "^2.4.6",
-    "clsx": "2.1.1",
+    "@fontsource-variable/big-shoulders": "^6.0.2",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "lucide-react": "^1.16.0",
-    "prisma": "^7.8.0",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "tailwind-merge": "3.4.0",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.22.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.17",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.1",
-    "tailwindcss": "4.1.17",
+    "prisma": "^7.10.1",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
-    "vite-plugin-singlefile": "2.3.0"
+    "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "effect": "^3",
+    "mysql2": "^3"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
   }
 }

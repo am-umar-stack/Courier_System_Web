@@ -4,24 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>A.M.U Courriers — Fast, Reliable Courier Delivery & Tracking</title>
-    <script>
-      // Run synchronously to prevent theme flash
-      (function () {
-        try {
-          var stored = localStorage.getItem("amu-theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = stored || (prefersDark ? "dark" : "light");
-          if (theme === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (e) {
-          // Fallback: light mode
-        }
-      })();
-    </script>
+    <meta name="description" content="Book a courier pickup and track your parcel between cities across Pakistan." />
+    <title>A.M.U Courriers</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>
