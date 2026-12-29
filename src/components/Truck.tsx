@@ -81,7 +81,7 @@ export default function Truck({ className = "" }: { className?: string }) {
         <circle cx="538" cy="200" r="10" fill="#fff" stroke="#F7B21B" strokeWidth="4" />
 
         {/* The crown over the cab */}
-        <path d="M372 112 V78 Q372 30 410 34 Q440 4 470 32 Q520 24 526 78 Q520 108 484 112 Z" fill="#F7B21B" />
+        <path d="M372 112 V78 Q372 30 410 34 Q440 4 470 32 Q520 24 526 78 Q520 108 484 112 Z" fill="#fff" />
         <path d="M382 104 V80 Q384 46 412 46 Q440 22 466 44 Q508 40 514 78 Q508 98 482 104 Z" fill="#2337A8" />
         <text x="446" y="88" textAnchor="middle" className="truck-sign">A.M.U</text>
         <path d="M440 12 V-6 M440 -6 L460 0 L440 7" stroke="#D92B2B" strokeWidth="3" fill="#0B8A55" />

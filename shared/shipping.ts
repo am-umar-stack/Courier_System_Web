@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Zod speeds itself up with eval, which our Content-Security-Policy blocks.
+z.config({ jitless: true });
+
 // Rules used by both the browser and the server. The server always has the final say.
 
 export const CITIES = [
