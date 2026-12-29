@@ -1,10 +1,10 @@
 # A.M.U Courriers
 
-A courier booking and parcel tracking site for cities across Pakistan. The look comes from Pakistani truck art: a decorated truck drives in on the home page, then marks how far your parcel has travelled.
+A courier booking and parcel tracking site for cities across Pakistan. Two lorries come down a forest highway on the home page, and a truck on the tracking page drives to the stop your parcel has reached.
 
 This is a portfolio project. It does not carry real parcels.
 
-![Home page with a decorated truck on the road](docs/home.png)
+![Home page with two lorries on a highway at dusk](docs/home.png)
 
 ![Tracking page showing a parcel in transit from Karachi to Lahore](docs/tracking.png)
 
@@ -58,9 +58,13 @@ React 19 and Vite in the browser, Express 5 on the server, and Prisma with SQLit
 ```
 shared/   prices, statuses and validation used by both sides
 server/   API, sessions and security
-src/      pages, truck artwork and styles
+src/      pages, animated artwork and styles
 prisma/   database schema and migrations
 test/     API, security and pricing tests
 ```
 
 `npm test` runs the tests against a temporary database. GitHub Actions runs the type check, build, tests and a dependency audit on every pull request.
+
+## Credits
+
+The visual style was inspired by [Logistic Website UIUX Design](https://dribbble.com/shots/27040850-Logistic-Website-UIUX-Design) by Ismail Nahid. The logo, artwork, text and code here are original. The typefaces are Big Shoulders and Hanken Grotesk.
