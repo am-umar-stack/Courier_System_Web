@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { bookingSchema, MAX_WEIGHT_KG, quote } from "../../shared/shipping";
 import { api, ApiError, messageOf } from "../api";
 import { CitySelect, Input } from "../components/form";
+import { Mark } from "../components/Logo";
 
 const EMPTY = { senderName: "", senderPhone: "", receiverName: "", receiverPhone: "", fromCity: "", toCity: "", weightKg: "1" };
 const rupees = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
@@ -113,8 +114,7 @@ export default function Book() {
         )}
 
         <aside className={`slip ${booked ? "stamped" : ""}`} ref={slip} tabIndex={-1} aria-label="Booking slip">
-          <div className="patti" aria-hidden="true" />
-          <p className="slip-title">Booking slip</p>
+          <p className="slip-title"><Mark size={30} /> Booking slip</p>
           <div className="slip-route">
             <div><span>From</span><strong>{form.fromCity || "Pickup city"}</strong><small>{form.senderName}</small></div>
             <div><span>To</span><strong>{form.toCity || "Delivery city"}</strong><small>{form.receiverName}</small></div>

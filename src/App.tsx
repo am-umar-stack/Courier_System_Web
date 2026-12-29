@@ -1,7 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
-import { Flower } from "./components/Truck";
+import { Mark } from "./components/Logo";
 import Book from "./pages/Book";
 import Desk from "./pages/Desk";
 import Home from "./pages/Home";
@@ -53,15 +53,18 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
+      <header className={pathname === "/" ? "site-header over-hero" : "site-header"}>
         <Link to="/" className="brand">
-          <svg viewBox="-26 -26 52 52" width="34" height="34" aria-hidden="true"><Flower /></svg>
+          <Mark />
           A.M.U Courriers
         </Link>
         <nav aria-label="Main">
           {PAGES.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
         </nav>
-        <ThemeButton />
+        <div className="header-end">
+          <ThemeButton />
+          <Link className="button" to="/book">Book a pickup</Link>
+        </div>
       </header>
       <main id="main" ref={main} tabIndex={-1}>
         <Routes>
@@ -84,11 +87,9 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <div className="patti" aria-hidden="true" />
-        <div className="footer-row">
-          <p>A.M.U Courriers is a portfolio project. It does not carry real parcels.</p>
-          <Link to="/desk">Staff sign in</Link>
-        </div>
+        <p className="footer-name"><Mark size={64} /> A.M.U Courriers</p>
+        <p>This is a portfolio project. It does not carry real parcels.</p>
+        <Link to="/desk">Staff sign in</Link>
       </footer>
     </>
   );
